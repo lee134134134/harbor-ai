@@ -1,0 +1,18 @@
+{
+  "name": "mist-harbor-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.7.0",
+  "description": "雾港：断电行动 — React + NestJS + TypeScript monorepo",
+  "scripts": {
+    "build": "pnpm --filter @mist-harbor/shared build && pnpm --filter @mist-harbor/server build && pnpm --filter @mist-harbor/web build",
+    "dev": "pnpm --filter @mist-harbor/shared build && pnpm -r --parallel dev",
+    "dev:web": "pnpm --filter @mist-harbor/shared build && pnpm --filter @mist-harbor/web dev",
+    "dev:server": "pnpm --filter @mist-harbor/shared build && pnpm --filter @mist-harbor/server dev",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
